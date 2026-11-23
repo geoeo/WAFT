@@ -10,8 +10,11 @@ services:
         source: ..
         target: /workspaces
       - type: bind
-        source: /home/marc/Datasets/AIT/rosbags/openrealm/
+        source: /home/haubenstock/rosbags/openrealm/
         target: /bags
+      - type: bind
+        source: /home/haubenstock/data/situation_map_data_mount
+        target: /workspaces/custom
     privileged: true
     network_mode: host
     ipc: host

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile the flow network to a self-contained AOTInductor .pt2 package.
 
-    python scripts/aot_compile_flow.py --data_root custom/realm_1_100m_w_tandem
+    python scripts/aot_compile_flow.py --data_root custom/realm_2_100m_w_tandem
     python scripts/aot_compile_flow.py --dataset_pt2 outputs/dataset_flow.pt2 --clean
     python scripts/aot_compile_flow.py --resolution 1024x768 --output_dir /opt/models/waft
 

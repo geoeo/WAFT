@@ -2,7 +2,7 @@
 """Export a set of image pairs, as the raw tensors the model is fed, together with the
 flow the eager Python model produces for them, to a .pt2 snapshot.
 
-    python scripts/export_dataset.py --data_root custom/realm_1_100m_w_tandem \
+    python scripts/export_dataset.py --data_root custom/realm_2_100m_w_tandem \
         --count 3 --output outputs/dataset_flow.pt2
 
     python scripts/export_dataset.py --resolution 640x480 --offset 3000 --count 3 \

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export the flow network to a torch.export ExportedProgram.
 
-    python scripts/export_flow_model.py --data_root custom/realm_1_100m_w_tandem \
+    python scripts/export_flow_model.py --data_root custom/realm_2_100m_w_tandem \
         --output outputs/waft_flow.pt2
 
 The first selected pair becomes the tracing example.

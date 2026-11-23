@@ -48,7 +48,7 @@ class Realm(FlowDataset):
     that are `stride` apart in trajectory order. Camera intrinsics and poses are exposed as
     `self.K` and `self.poses` for downstream processing.
     """
-    def __init__(self, aug_params=None, root='custom/realm_1_100m_w_tandem', stride=1):
+    def __init__(self, aug_params=None, root='custom/realm_2_100m_w_tandem', stride=1):
         super(Realm, self).__init__(aug_params)
         self.is_test = True
         self.root = root

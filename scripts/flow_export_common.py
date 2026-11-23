@@ -52,7 +52,7 @@ from utils.precision import MODES, describe_precision, is_half, set_precision  #
 
 DEFAULT_CFG = REPO_ROOT / "config" / "a1" / "tar.json"
 DEFAULT_CKPT = REPO_ROOT / "weights" / "tar-c-t.pth"
-DEFAULT_DATA_ROOT = REPO_ROOT / "custom" / "realm_1_100m_w_tandem"
+DEFAULT_DATA_ROOT = REPO_ROOT / "custom" / "realm_2_100m_w_tandem"
 
 # Recorded in build_info.json; see FlowExport. Packages built before this was pinned
 # down expect the loaders' channels-last strides instead and carry no such record.
@@ -162,7 +162,7 @@ def add_pair_args(parser: argparse.ArgumentParser) -> None:
                              "precedence over every other option in this group")
     parser.add_argument("--data_root", type=Path, default=DEFAULT_DATA_ROOT,
                         help="root of an OpenREALM keyframe sequence, as for evaluate.py "
-                             "--dataset realm (default: custom/realm_1_100m_w_tandem)")
+                             "--dataset realm (default: custom/realm_2_100m_w_tandem)")
     parser.add_argument("--bag", type=Path, default=None,
                         help="read the pairs from this rosbag2 directory instead of "
                              "--data_root, as dataloader/flow/openrealm.py does")

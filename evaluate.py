@@ -211,7 +211,7 @@ def main():
     parser.add_argument('--ckpt', help='checkpoint path', required=True, type=str)
     parser.add_argument('--dataset', help='dataset to evaluate on', choices=['sintel', 'kitti', 'spring', 'realm'], required=True, type=str)
     parser.add_argument('--scale', help='scale factor for input images', default=0.0, type=float)
-    parser.add_argument('--data_root', help='root of an OpenREALM sequence (realm dataset only)', default='custom/realm_1_100m_w_tandem', type=str)
+    parser.add_argument('--data_root', help='root of an OpenREALM sequence (realm dataset only)', default='custom/realm_2_100m_w_tandem', type=str)
     parser.add_argument('--output_path', help='where to write results (realm dataset only, default outputs/<sequence name>)', default=None, type=str)
     parser.add_argument('--precision', help="arithmetic mode (utils/precision.py). default: torch's own flags, as before. fp32: full fp32. tf32: TF32 everywhere. fp16: float16 autocast, about twice as fast as fp32 and about 0.01 px from it on average", choices=MODES, default='default', type=str)
     args = parse_args(parser)

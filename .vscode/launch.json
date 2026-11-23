@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Evaluate WAFT on realm_1_100m_w_tandem",
+            "name": "Evaluate WAFT on realm_2_100m_w_tandem",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/evaluate.py",
@@ -13,8 +13,8 @@
                 "--cfg", "config/a1/tar.json",
                 "--ckpt", "weights/tar-c-t.pth",
                 "--dataset", "realm",
-                "--data_root", "custom/realm_1_100m_w_tandem",
-                "--output_path", "outputs/realm_1_100m_w_tandem"
+                "--data_root", "custom/realm_2_100m_w_tandem",
+                "--output_path", "outputs/realm_2_100m_w_tandem"
             ]
         },
         {
@@ -36,12 +36,12 @@
                 "CUDA_VISIBLE_DEVICES": "0"
             },
             "args": [
-                "--data_root", "${workspaceFolder}/custom/realm_1_100m_w_tandem",
+                "--data_root", "${workspaceFolder}/custom/realm_2_100m_w_tandem",
                 "--resolution", "640x480",
                 "--precision", "fp32",
                 "--offset", "0",
                 "--count", "3",
-                "--output", "${workspaceFolder}/outputs/dataset_flow_realm_1_100m_fp32.pt2"
+                "--output", "${workspaceFolder}/outputs/dataset_flow_realm_2_100m_fp32.pt2"
             ]
         },
         {
@@ -64,7 +64,7 @@
                 "PYDEVD_USE_SYS_MONITORING": "0"
             },
             "args": [
-                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_1_100m_fp32.pt2",
+                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_2_100m_fp32.pt2",
                 "--output", "${workspaceFolder}/outputs/waft_flow.pt2"
             ]
         },
@@ -86,7 +86,7 @@
                 "PYDEVD_USE_SYS_MONITORING": "0"
             },
             "args": [
-                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_1_100m_fp32.pt2",
+                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_2_100m_fp32.pt2",
                 "--output_dir", "${workspaceFolder}/outputs/aoti/fp32_640x480",
                 "--clean"
             ]
@@ -108,7 +108,7 @@
             },
             "args": [
                 "--package", "${workspaceFolder}/outputs/aoti/fp32_640x480/waft_flow.pt2",
-                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_1_100m_fp32.pt2",
+                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_2_100m_fp32.pt2",
                 "--benchmark", "--bench_iters", "8",
                 "--compare_eager",
                 "--output_dir", "${workspaceFolder}/outputs/aoti_flow",
@@ -131,7 +131,7 @@
             },
             "args": [
                 "--package", "${workspaceFolder}/outputs/aoti/fp32_640x480/waft_flow.pt2",
-                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_1_100m_fp32.pt2"
+                "--dataset_pt2", "${workspaceFolder}/outputs/dataset_flow_realm_2_100m_fp32.pt2"
             ]
         }
     ]

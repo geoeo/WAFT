@@ -7,23 +7,26 @@
 # Meant to run inside the devcontainer. From the host:
 #   devcontainer exec --workspace-folder . bash scripts/run_aot_export_chain.sh
 #
-# --precision is the float32 arithmetic mode all four steps run under (see
+# --precision is the arithmetic mode all four steps run under (see
 # utils/precision.py); it is passed to every one of them, so the eager reference, the
-# build's own check and the package runs agree. The default, fp32, is the only mode in
-# which the comparisons against eager are a verdict on the build: under tf32 or
-# default a sound package is ~1e-2 px from eager on average. The mode is not compiled
-# into the package, so the package built here is the same whichever one is given.
+# build's own check and the package runs agree. The default is fp16, the one mode that
+# is compiled into the package: such a package computes in float16 whatever the loading
+# process sets, and is compared with the float16 eager model, from which a sound
+# package is ~1e-2 px on average. fp32, tf32 and default are float32 modes of the
+# running process and are not compiled in, so the package is the same whichever of the
+# three is given. Of them fp32 is the only one in which the comparisons against eager
+# are a verdict on the build: under tf32 or default a sound package is ~1e-2 px from
+# eager on average.
 #
 # The image size the package is built for defaults to 640x480; set RESOLUTION
 # (WIDTHxHEIGHT) for another one. The pairs are resized to it, and the build goes to
-# outputs/aoti/<precision>_<RESOLUTION>/, by default outputs/aoti/fp32_640x480/.
+# outputs/aoti/<precision>_<RESOLUTION>/, by default outputs/aoti/fp16_640x480/.
 #
-# fp16 is the one mode that is compiled into the package (see utils/precision.py).
 # ITERS sets the number of refinement iterations (default: the cfg's); the snapshot
 # and the build directory then end in _t<ITERS>.
 set -euo pipefail
 
-precision="fp32"
+precision="fp16"
 while [ $# -gt 0 ]; do
     case "$1" in
         --precision)
@@ -59,14 +62,14 @@ python="${PYTHON:-/opt/conda/envs/waft/bin/python}"
 iters_args=()
 [ -n "${ITERS:-}" ] && iters_args=(--iters "$ITERS")
 tag="${ITERS:+_t$ITERS}"
-dataset_pt2="$repo_root/outputs/dataset_flow_realm_1_100m_${precision}${tag}.pt2"
+dataset_pt2="$repo_root/outputs/dataset_flow_realm_2_100m_${precision}${tag}.pt2"
 resolution="${RESOLUTION:-640x480}"
 build_dir="$repo_root/outputs/aoti/${precision}_${resolution}${tag}"
 export CUDA_VISIBLE_DEVICES=0
 
 echo "[1/4] Export Dataset (.pt2) at $resolution, precision $precision"
 "$python" "$repo_root/scripts/export_dataset.py" \
-    --data_root "$repo_root/custom/realm_1_100m_w_tandem" \
+    --data_root "$repo_root/custom/realm_2_100m_w_tandem" \
     --resolution "$resolution" \
     --precision "$precision" \
     "${iters_args[@]}" \

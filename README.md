@@ -75,7 +75,7 @@ python submission --cfg config/a2/twins/tar-c-t-kitti.json --ckpt ckpts/twins/ki
 To run WAFT over an OpenREALM keyframe sequence (images, `intrinsics.txt` and `kf_traj.txt`; no flow ground truth, so raw flow, visualisations, uncertainty heatmaps and per-pair statistics are written to `outputs/<sequence name>`):
 
 ```Shell
-python evaluate.py --cfg config/a1/tar.json --ckpt weights/tar-c-t.pth --dataset realm --data_root custom/realm_1_100m_w_tandem
+python evaluate.py --cfg config/a1/tar.json --ckpt weights/tar-c-t.pth --dataset realm --data_root custom/realm_2_100m_w_tandem
 ```
 
 To run WAFT offline over the camera images of an OpenREALM rosbag2 recording (read straight from the bag files, no ROS needed; colour-coded flow, flow arrows, uncertainty heatmaps and per-pair statistics are written to `outputs/<bag name>`, raw flow with `--save_flow`; images are undistorted with the camera intrinsics hardcoded in the script, `--no_undistort` turns that off; `--resolution WIDTHxHEIGHT` then resizes them, flow is in pixels of that size; the output folder is emptied before each run unless `--no_clean` is given):
@@ -100,7 +100,7 @@ The flow network can be compiled ahead of time with `torch.export` + AOTInductor
 devcontainer exec --workspace-folder . bash scripts/run_aot_export_chain.sh
 ```
 
-(inside the container: `bash scripts/run_aot_export_chain.sh`). The [script](scripts/run_aot_export_chain.sh) uses GPU 0 and `/opt/conda/envs/waft/bin/python`; set `PYTHON` to use another interpreter. It builds for 640x480 images; set `RESOLUTION` (e.g. `RESOLUTION=1024x768`) for another size, which resizes the pairs and moves the build to `outputs/aoti/fp32_<RESOLUTION>/`. All four steps run under `--precision fp32`; pass `--precision tf32` or `--precision default` to the script to run them under another float32 mode. The build directory carries that mode in its name, `outputs/aoti/<precision>_<RESOLUTION>/`, although the package itself does not depend on it (see below). It works from any working directory, stops if a step fails, and replaces what earlier runs left at its output locations. Its four steps are also available as VS Code launch configurations:
+(inside the container: `bash scripts/run_aot_export_chain.sh`). The [script](scripts/run_aot_export_chain.sh) uses GPU 0 and `/opt/conda/envs/waft/bin/python`; set `PYTHON` to use another interpreter. It builds for 640x480 images; set `RESOLUTION` (e.g. `RESOLUTION=1024x768`) for another size, which resizes the pairs and moves the build to `outputs/aoti/fp16_<RESOLUTION>/`. All four steps run under `--precision fp16` by default, which builds a float16 package; pass `--precision fp32`, `tf32` or `default` to the script to build a float32 package and run the steps under that float32 mode. The build directory carries the mode in its name, `outputs/aoti/<precision>_<RESOLUTION>/`, although a float32 package does not depend on which of the three float32 modes it was built under (see below). It works from any working directory, stops if a step fails, and replaces what earlier runs left at its output locations. Its four steps are also available as VS Code launch configurations:
 
 `ITERS` sets the number of refinement iterations (default: the cfg's 5), and `--precision fp16` builds a float16 package; with `ITERS` the snapshot and the build directory end in `_t<ITERS>`:
 
@@ -110,8 +110,8 @@ RESOLUTION=448x336 ITERS=3 bash scripts/run_aot_export_chain.sh --precision fp16
 
 | Step | Script | Writes |
 |---|---|---|
-| Export Dataset (.pt2) | `scripts/export_dataset.py` | `outputs/dataset_flow_realm_1_100m_fp32.pt2` (the name ends in the `--precision` the chain ran under, since the stored eager flow depends on it): the first 3 keyframe pairs of `custom/realm_1_100m_w_tandem`, resized to 640x480, as input tensors, plus the eager model's flow for them |
-| AOT Compile Flow | `scripts/aot_compile_flow.py` | `outputs/aoti/fp32_640x480/waft_flow.pt2` and a `build_info.json` beside it (image size, model, torch version) |
+| Export Dataset (.pt2) | `scripts/export_dataset.py` | `outputs/dataset_flow_realm_2_100m_fp16.pt2` (the name ends in the `--precision` the chain ran under, since the stored eager flow depends on it): the first 3 keyframe pairs of `custom/realm_2_100m_w_tandem`, resized to 640x480, as input tensors, plus the eager model's flow for them |
+| AOT Compile Flow | `scripts/aot_compile_flow.py` | `outputs/aoti/fp16_640x480/waft_flow.pt2` and a `build_info.json` beside it (image size, model, torch version) |
 | Run Flow Package | `scripts/run_flow_aoti.py` | `outputs/aoti_flow/`: raw flow, flow visualisation and uncertainty heatmap per pair; prints timing and the difference to the eager model |
 | Evaluate Flow Package | `scripts/evaluate_flow_aoti.py` | prints the package's difference to the eager flow stored in the snapshot |
 
