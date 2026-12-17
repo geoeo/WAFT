@@ -2,6 +2,8 @@
 FROM nvidia/cuda:13.4.3-cudnn-devel-ubuntu24.04 AS build
 
 ARG DEBIAN_FRONTEND=noninteractive
+# CPU architecture of the build host: x86 or arm (set in compose.yaml, build.args).
+ARG ARCH=x86
 ARG TORCH_CUDA=cu134
 # Keep these three in step: torchvision and xformers are built against a specific torch.
 ARG TORCH_VERSION=2.15.0
@@ -27,7 +29,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 	&& update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 \
 	&& rm -rf /var/lib/apt/lists/*
 
-RUN curl -fsSL https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -o /tmp/miniconda.sh \
+RUN case "${ARCH}" in \
+		x86) conda_arch=x86_64 ;; \
+		arm) conda_arch=aarch64 ;; \
+		*) echo "ARCH must be x86 or arm, got '${ARCH}'" >&2; exit 1 ;; \
+	esac \
+	&& curl -fsSL https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-${conda_arch}.sh -o /tmp/miniconda.sh \
 	&& bash /tmp/miniconda.sh -b -p ${CONDA_DIR} \
 	&& rm -f /tmp/miniconda.sh \
 	&& conda config --system --set auto_update_conda false \

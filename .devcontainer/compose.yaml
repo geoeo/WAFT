@@ -3,6 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # CPU architecture of this host: x86 or arm
+        ARCH: arm
     # END docker
     volumes:
     # mount all devs for usb
@@ -10,11 +13,18 @@ services:
         source: ..
         target: /workspaces
       - type: bind
-        source: /home/haubenstock/rosbags/openrealm/
+        source: /home/ait/data/
         target: /bags
       - type: bind
-        source: /home/haubenstock/data/situation_map_data_mount
+        source: /home/ait/Documents/situation_map_data_mount
         target: /workspaces/custom
+    environment:
+      # The nvidia/cuda base image sets NVIDIA_REQUIRE_CUDA (cuda>=13.4 or a desktop driver
+      # branch). JetPack 7.2 on the Orin reports CUDA 13.2 (driver 595.78), so the NVIDIA
+      # runtime refuses to create the container. Skip the check and rely on CUDA 13.x
+      # minor-version compatibility instead. Must be a compose variable: the runtime reads
+      # it at container creation, devcontainer.json "remoteEnv" is too late.
+      - NVIDIA_DISABLE_REQUIRE=true
     privileged: true
     network_mode: host
     ipc: host

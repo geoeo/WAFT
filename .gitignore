@@ -30,3 +30,4 @@ outputs/*
 .agents/*
 .agents/.gitkeep
 .shell_history
+.devcontainer/host_groups
